@@ -1,3 +1,8 @@
+---
+layout: default
+title: Operations
+---
+
 # Operations
 
 This page covers running ARCH·C2 as a service, rebuilding after changes, state and caches, routine reports and backups.

@@ -31,3 +31,7 @@ venv/
 # local agent skill dirs
 .agents/
 .claude/
+
+# jekyll build cache
+.jekyll-cache/
+_site/

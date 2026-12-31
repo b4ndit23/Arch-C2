@@ -1,3 +1,8 @@
+---
+layout: default
+title: CLI reference
+---
+
 # CLI reference
 
 `bin/archctl` is the source of truth for every probe, finding and allowlisted action. The server and dashboard display its JSON. Run it directly for scripts, cron jobs or debugging.
@@ -391,11 +396,11 @@ Input bounds: mods and key `[A-Za-z0-9_ +:.-]`, dispatcher `[a-z][a-z0-9_.]*`, a
 
 ### `archctl containers`
 
-`data`: `{engines: [{name, running, version}], containers: [{engine, id, name, image, state, status, ports, created}]}`. Queries whichever of `docker` and `podman` exist with `ps -a --format '{{json .}}'` and `--version`/`info` (4 second timeout). A stopped daemon reports `running: false`. It never starts an engine and never modifies containers.
+`data`: `{engines: [{name, running, version}], containers: [{engine, id, name, image, state, status, ports, created}]}`. Queries whichever of `docker` and `podman` exist with `ps -a --format '{% raw %}{{json .}}{% endraw %}'` and `--version`/`info` (4 second timeout). A stopped daemon reports `running: false`. It never starts an engine and never modifies containers.
 
 ### `archctl containers control --engine <docker|podman> --container <name-or-id> --op <start|stop|restart|pause|unpause>`
 
-Validates the engine, the container identifier (`^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$` or a 64-character hex id) and the operation before touching any engine. Re-reads that engine's `ps -a` list as the authority and refuses containers that are absent or have ambiguous id prefixes. Then runs exactly `[engine_exe, op, identifier]` with argv only, no shell, 30 second timeout. Afterward it queries `inspect -f '{{.State.Status}}'` (4 seconds, best effort; `state_after: null` when unavailable). The only verbs are start, stop, restart, pause and unpause; there is no remove, kill, exec, run or create.
+Validates the engine, the container identifier (`^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$` or a 64-character hex id) and the operation before touching any engine. Re-reads that engine's `ps -a` list as the authority and refuses containers that are absent or have ambiguous id prefixes. Then runs exactly `[engine_exe, op, identifier]` with argv only, no shell, 30 second timeout. Afterward it queries `inspect -f '{% raw %}{{.State.Status}}{% endraw %}'` (4 seconds, best effort; `state_after: null` when unavailable). The only verbs are start, stop, restart, pause and unpause; there is no remove, kill, exec, run or create.
 
 `data`: `{ok, engine, container: {id, name, state_before}|null, op, exit_code, output, stderr, error, state_after}`. Success is envelope `ok: true` with `data.ok: true` and exit code 0. A non-zero engine exit stays envelope `ok: true` with `data.ok: false`, the engine exit code, redacted stderr and a one-line error. Refusals (bad arguments, missing engine binary, failed list, container absent) stay envelope `ok: true` with `data.ok: false`, null exit code, error and warnings. Treat success as `ok && data.ok`.
 

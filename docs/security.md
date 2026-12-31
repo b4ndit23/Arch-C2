@@ -1,3 +1,8 @@
+---
+layout: default
+title: Security
+---
+
 # Security
 
 ARCH·C2 is a single-user tool that runs on the same machine as the person using it. The threat model is narrow: the dashboard and CLI must not become a privilege-escalation or secret-leak surface, and the self-scan checks must report facts honestly without requiring root.

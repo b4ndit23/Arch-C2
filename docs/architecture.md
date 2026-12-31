@@ -1,3 +1,8 @@
+---
+layout: default
+title: Architecture
+---
+
 # Architecture
 
 ARCH·C2 has three layers and one contract. The CLI collects data and returns JSON. The server exposes that JSON over loopback. The dashboard renders it without computing system facts of its own.

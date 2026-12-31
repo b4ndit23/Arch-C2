@@ -1,3 +1,8 @@
+---
+layout: default
+title: HTTP API
+---
+
 # HTTP API
 
 The server is `server/index.ts`: Node 26 native TypeScript, ESM, no framework. It listens on `127.0.0.1:8787` by default and uses `ARCH_C2_PORT` when set. It adds no CORS headers. Most routes are thin wrappers around `bin/archctl --json <argv>`; field names are defined in the [CLI reference](cli.md).

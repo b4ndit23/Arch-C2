@@ -1,3 +1,8 @@
+---
+layout: default
+title: Usage
+---
+
 # Usage
 
 Open <http://127.0.0.1:8787> once the server is running. The header shows the health score, link state and the route to the data source.
