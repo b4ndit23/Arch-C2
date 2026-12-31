@@ -3,7 +3,7 @@ layout: default
 title: Overview
 ---
 
-<p class="eyebrow">Arch Linux · Hyprland · loopback only</p>
+<p class="eyebrow">Arch Linux · Hyprland</p>
 
 # ARCH·C2
 
