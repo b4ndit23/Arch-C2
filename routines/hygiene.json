@@ -1,0 +1,9 @@
+{
+  "id": "hygiene",
+  "name": "Weekly hygiene plan",
+  "description": "Dry-run cleanup plan: reclaimable cache/trash/journal/package space and the exact commands.",
+  "schedule": "0 10 * * 0",
+  "command": ["cleanup", "plan"],
+  "save_report": true,
+  "keep": 12
+}

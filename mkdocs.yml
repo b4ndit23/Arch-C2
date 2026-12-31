@@ -1,0 +1,48 @@
+site_name: ARCH·C2
+site_url: https://b4ndit23.github.io/Arch-C2/
+repo_url: https://github.com/b4ndit23/Arch-C2
+repo_name: b4ndit23/Arch-C2
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: cyan
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: cyan
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: index.md
+  - Install: install.md
+  - Usage: usage.md
+  - CLI reference: cli.md
+  - HTTP API: api.md
+  - Architecture: architecture.md
+  - Security: security.md
+  - Operations: operations.md
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences

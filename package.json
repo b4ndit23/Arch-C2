@@ -1,0 +1,14 @@
+{
+  "name": "arch-c2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.ts",
+    "build:web": "pnpm --dir web build",
+    "dev:web": "pnpm --dir web dev"
+  },
+  "dependencies": {
+    "geoip-lite": "^1.4.10"
+  }
+}

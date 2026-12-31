@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""archctl — ARCH-C2 command line (thin launcher, stdlib only)."""
+import os
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "lib"))
+
+from archc2.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

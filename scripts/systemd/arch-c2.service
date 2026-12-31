@@ -1,0 +1,16 @@
+[Unit]
+Description=ARCH-C2 local command deck (127.0.0.1:8787)
+Documentation=https://b4ndit23.github.io/Arch-C2/operations/
+After=network.target
+
+[Service]
+Type=simple
+# Paths assume the repo is cloned at ~/arch-c2; edit them to match your clone.
+WorkingDirectory=%h/arch-c2
+ExecStart=/usr/bin/env node %h/arch-c2/server/index.ts
+Restart=on-failure
+RestartSec=2
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=default.target

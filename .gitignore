@@ -1,0 +1,34 @@
+# deps / builds
+node_modules/
+web/dist/
+server/dist/
+__pycache__/
+*.pyc
+.pnpm-store/
+.vite/
+
+# runtime state (never commit)
+state/
+reports/
+*.log
+*.token
+.env
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.orig
+
+# local tooling / packaging
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# docs site output / local agent skill dirs
+site/
+.agents/
+.claude/

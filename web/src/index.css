@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* ARCH·C2 — dark C2 palette + dithercn / shadcn token bridge.
+ *
+ * Utility vocabulary for panels (Tailwind 4 reads these from @theme):
+ *   surfaces  bg-bg · bg-panel · bg-panel-2 · border-edge · border-edge-bright
+ *   text      text-fg · text-muted-foreground (= text-fg-muted) · text-cyan
+ *             text-pink · text-amber · text-mint · text-violet · text-danger
+ *   helpers   .panel · .glow-cyan · .glow-text · .scanlines · .no-scrollbar · .blink
+ *   shared    Panel / Bits from @/components, formatters from @/lib/format
+ */
+
+@theme {
+  --font-mono: "Fira Code", "FiraCode Nerd Font", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --default-font-family: var(--font-mono);
+  --default-mono-font-family: var(--font-mono);
+
+  --color-bg: #08090a;
+  --color-panel: #0c0e10;
+  --color-panel-2: #111418;
+  --color-edge: #1f2328;
+  --color-edge-bright: #2c333b;
+  --color-fg: #e6edf3;
+  --color-fg-muted: #7d8590;
+  --color-cyan: #22d3ee;
+  --color-pink: #ff2e88;
+  --color-amber: #ffb000;
+  --color-mint: #7dffcf;
+  --color-violet: #a78bfa;
+  --color-danger: #ff4d4d;
+
+  /* Opaque tinted surfaces: the tone baked over --color-panel-2 (no alpha).
+   * Info frames and notice strips must be solid — the noisy backdrop stays
+   * behind the panel/frame gaps only. */
+  --color-danger-soft: #291a1d;
+  --color-amber-soft: #292416;
+  --color-mint-soft: #162021;
+}
+
+/* shadcn-style tokens the vendored dithercn components read (--background,
+ * --card, --muted-foreground, …), exposed as Tailwind colors so bg-card,
+ * text-muted-foreground, border-border, ring-ring/60 all compile.
+ * Note --color-muted is the dark muted *surface*; muted text is
+ * --color-muted-foreground (aliased as --color-fg-muted). */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: #08090a;
+  --foreground: #e6edf3;
+  --primary: #22d3ee;
+  --primary-foreground: #041014;
+  --card: #0c0e10;
+  --card-foreground: #e6edf3;
+  --popover: #0e1114;
+  --popover-foreground: #e6edf3;
+  --secondary: #161a1e;
+  --secondary-foreground: #e6edf3;
+  --muted: #14181c;
+  --muted-foreground: #7d8590;
+  --accent: #161a1e;
+  --accent-foreground: #e6edf3;
+  --destructive: #ff4d4d;
+  --destructive-foreground: #08090a;
+  --border: #1f2328;
+  --input: #1f2328;
+  --ring: #22d3ee;
+
+  /* dithercn motion token (MOTION.ease) — read by vendored components */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* chart ramp for any chart wrappers */
+  --chart-1: #22d3ee;
+  --chart-2: #ff2e88;
+  --chart-3: #ffb000;
+  --chart-4: #7dffcf;
+  --chart-5: #a78bfa;
+
+  /* dithercn engine tokens (registry: dither-tokens) */
+  --dither-ink: var(--primary);
+  --dither-paper: var(--background);
+  --dither-cell: 3px;
+  --dither-color-blue: oklch(0.72 0.14 240);
+  --dither-color-purple: oklch(0.7 0.18 304);
+  --dither-color-green: oklch(0.78 0.17 152);
+  --dither-color-pink: oklch(0.74 0.17 354);
+  --dither-color-orange: oklch(0.79 0.15 62);
+  --dither-color-red: oklch(0.68 0.2 25);
+  --dither-color-grey: oklch(0.66 0 0);
+  --dither-bloom: 1;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-edge);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #22d3ee;
+    color: #08090a;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #1f2328 transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1f2328;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2c333b;
+  }
+}
+
+@layer components {
+  /* Dark translucent terminal panel frame (Panel.tsx adds the chrome). */
+  .panel {
+    position: relative;
+    background-color: rgb(12 14 16 / 0.86);
+    border: 1px solid var(--color-edge);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow:
+      0 14px 34px -22px rgb(0 0 0 / 0.95),
+      inset 0 1px 0 rgb(255 255 255 / 0.02);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Faint CRT scanlines for the backdrop overlay. */
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.03) 0px,
+      rgb(255 255 255 / 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px color-mix(in srgb, currentColor 55%, transparent);
+  }
+
+  .glow-cyan {
+    text-shadow:
+      0 0 12px rgb(34 211 238 / 0.45),
+      0 0 2px rgb(34 211 238 / 0.35);
+  }
+
+  .blink {
+    animation: archc2-blink 1.1s steps(2, start) infinite;
+  }
+}
+
+@keyframes archc2-blink {
+  to {
+    visibility: hidden;
+  }
+}

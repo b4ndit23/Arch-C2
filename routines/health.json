@@ -1,0 +1,9 @@
+{
+  "id": "health",
+  "name": "Arch health check",
+  "description": "Health sweep: updates, storage, services, packages. Healing score + findings (security is scored by the security routine).",
+  "schedule": "0 9 * * *",
+  "command": ["health"],
+  "save_report": true,
+  "keep": 30
+}
