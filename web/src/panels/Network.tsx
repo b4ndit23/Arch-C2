@@ -645,12 +645,6 @@ function NetworkBody({ data }: { data: NetworkResponse }) {
                   </Tag>
                 ) : null}
                 <span className="font-mono text-[10px] tabular-nums text-fg/80">{iface.mac}</span>
-                <span className="text-[10px] text-muted-foreground">
-                  policy: {iface.mac_policy ?? "default"}
-                </span>
-                <span className="text-[10px] text-muted-foreground">
-                  permanent: {iface.mac_permanent ?? DASH}
-                </span>
                 {iface.nm_uuid !== null ? (
                   <span className="ml-auto flex shrink-0 items-center gap-1">
                     <CopyButton
@@ -667,7 +661,7 @@ function NetworkBody({ data }: { data: NetworkResponse }) {
             ))}
             {hasNmUuid ? (
               <div className="text-[10px] leading-snug text-muted-foreground">
-                comandos para terminal del host · pide auth polkit · el Wi-Fi se corta unos segundos
+                host terminal commands · polkit prompt · Wi-Fi drops briefly
               </div>
             ) : null}
           </div>

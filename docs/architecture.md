@@ -64,4 +64,4 @@ Server-side response caches live in memory only: overview 3 s, quick storage 60 
 | `scripts/systemd/arch-c2.service` | Sample user unit |
 | `tests/` | CLI unit tests and server smoke test |
 | `docs/` | This documentation |
-| `mkdocs.yml`, `.github/workflows/docs.yml` | Documentation site and Pages workflow |
+| `mkdocs.yml` | Documentation site, published to the `gh-pages` branch with `mkdocs gh-deploy` |

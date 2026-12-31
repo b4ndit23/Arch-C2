@@ -37,7 +37,7 @@ Set `ARCH_C2_PORT` to listen on another port. The Host and Origin guards follow 
 | `server/index.ts` | Restart the user service (or stop and restart the manual process). |
 | `lib/archc2/` or `bin/archctl` | Nothing for direct CLI use. The server starts a fresh CLI process per request, so the next request uses the new code. |
 | `routines/*.json` | Nothing. List and run read the files on each call. |
-| `docs/`, `mkdocs.yml` | Rebuild the docs site locally or let the Pages workflow run. |
+| `docs/`, `mkdocs.yml` | Rebuild locally and republish with `mkdocs gh-deploy` (see Documentation site). |
 
 ## Logs and state
 
@@ -132,22 +132,27 @@ The smoke test uses fixture Hermes cron directories and does not touch your real
 
 ## Documentation site
 
-The site uses MkDocs Material, pinned to `mkdocs-material==9.8.3`, with the configuration in `mkdocs.yml` and sources in `docs/`. The GitHub Actions workflow `.github/workflows/docs.yml` builds with `mkdocs build --strict` and deploys to GitHub Pages on pushes to `main` that touch docs, the config or the workflow, and on manual dispatch.
+The site uses MkDocs Material (`mkdocs-material==9.8.3`), configured in `mkdocs.yml` with sources in `docs/`. Deployment is manual: `mkdocs gh-deploy` builds the site and force-pushes it to the `gh-pages` branch, which GitHub Pages serves.
 
-One-time repository setup: in GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+One-time setup on GitHub: open **Settings → Pages** and set **Build and deployment → Source** to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
 
-Local preview:
+Install MkDocs locally (`.venv/` is ignored by git):
 
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install mkdocs-material==9.8.3
+```
+
+Preview while editing:
+
+```sh
 .venv/bin/mkdocs serve
 ```
 
-Strict build, as CI runs it:
+Publish:
 
 ```sh
-.venv/bin/mkdocs build --strict -d site
+.venv/bin/mkdocs gh-deploy --strict --force
 ```
 
-The built site goes to `site/` (ignored by git) and is published at <https://b4ndit23.github.io/Arch-C2/>.
+That rebuilds `site/` (also ignored), commits it to `gh-pages` and pushes. The site is at <https://b4ndit23.github.io/Arch-C2/>. Re-run the publish command after changing anything in `docs/` or `mkdocs.yml`.
