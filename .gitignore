@@ -28,7 +28,6 @@ venv/
 .ruff_cache/
 *.egg-info/
 
-# docs site output / local agent skill dirs
-site/
+# local agent skill dirs
 .agents/
 .claude/

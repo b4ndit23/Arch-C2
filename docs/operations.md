@@ -1,6 +1,6 @@
 # Operations
 
-This page covers running ARCH·C2 as a service, rebuilding after changes, state and caches, routine reports, backups, and the docs site.
+This page covers running ARCH·C2 as a service, rebuilding after changes, state and caches, routine reports and backups.
 
 ## User service
 
@@ -37,7 +37,6 @@ Set `ARCH_C2_PORT` to listen on another port. The Host and Origin guards follow 
 | `server/index.ts` | Restart the user service (or stop and restart the manual process). |
 | `lib/archc2/` or `bin/archctl` | Nothing for direct CLI use. The server starts a fresh CLI process per request, so the next request uses the new code. |
 | `routines/*.json` | Nothing. List and run read the files on each call. |
-| `docs/`, `mkdocs.yml` | Rebuild locally and republish with `mkdocs gh-deploy` (see Documentation site). |
 
 ## Logs and state
 
@@ -128,31 +127,4 @@ The smoke test uses fixture Hermes cron directories and does not touch your real
 | Hyprland tab says not running | `HYPRLAND_INSTANCE_SIGNATURE` is missing and no instance directory exists in `$XDG_RUNTIME_DIR/hypr`. Open the dashboard from the Hyprland session. |
 | Containers tab is empty | Docker or Podman is not installed or its daemon is stopped. The panel never starts engines. |
 | Cron table is empty | No Hermes cron store was found. Set `HERMES_HOME`, `HERMES_BIN` or `ARCH_C2_PODS_DIR` as needed. |
-| Docs build fails | Run the strict build and fix warnings; MkDocs treats warnings as errors. |
 
-## Documentation site
-
-The site uses MkDocs Material (`mkdocs-material==9.8.3`), configured in `mkdocs.yml` with sources in `docs/`. Deployment is manual: `mkdocs gh-deploy` builds the site and force-pushes it to the `gh-pages` branch, which GitHub Pages serves.
-
-One-time setup on GitHub: open **Settings → Pages** and set **Build and deployment → Source** to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
-
-Install MkDocs locally (`.venv/` is ignored by git):
-
-```sh
-python3 -m venv .venv
-.venv/bin/pip install mkdocs-material==9.8.3
-```
-
-Preview while editing:
-
-```sh
-.venv/bin/mkdocs serve
-```
-
-Publish:
-
-```sh
-.venv/bin/mkdocs gh-deploy --strict --force
-```
-
-That rebuilds `site/` (also ignored), commits it to `gh-pages` and pushes. The site is at <https://b4ndit23.github.io/Arch-C2/>. Re-run the publish command after changing anything in `docs/` or `mkdocs.yml`.
